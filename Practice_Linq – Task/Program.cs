@@ -50,14 +50,17 @@ namespace Practice_Linq___Task
         {
             //Query 1: Вивести всі матчі, які відбулися в Україні у 2012 році.
 
-            var selectedGames = games;
-
+            var selectedGames = 
+                games.Where(g => g.Date.Year == 2012 && g.Country == "Ukraine");
 
             // Результат
             Console.WriteLine("\n======================== QUERY 1 ========================");
 
             //foreach
-
+            foreach (var game in selectedGames)
+            {
+                Console.WriteLine($"{game.Date:yyyy-MM-dd} | {game.Home_team} {game.Home_score} - {game.Away_score} {game.Away_team} ({game.Tournament}, {game.City})");
+            }
 
         }
 
