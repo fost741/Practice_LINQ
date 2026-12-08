@@ -60,7 +60,7 @@ namespace Practice_Linq___Task
             //foreach
             foreach (var game in selectedGames)
             {
-                Console.WriteLine($"{game.Date:dd.MM.yyyy} {game.Home_team} - {game.Away_team}, Score: {game.Home_score} - {game.Away_score}, Country: {game.City}");
+                Console.WriteLine($"{game.Date:dd.MM.yyyy} {game.Home_team} - {game.Away_team}, Score: {game.Home_score} - {game.Away_score}, Country: {game.Country}");
             }
 
         }
@@ -82,7 +82,7 @@ namespace Practice_Linq___Task
             //foreach
             foreach(var game in selectedGames)
             {
-                Console.WriteLine($"{game.Date:dd.MM.yyyy} {game.Home_team} - {game.Away_team}, Score: {game.Home_score} - {game.Away_score}, Country: {game.City}");
+                Console.WriteLine($"{game.Date:dd.MM.yyyy} {game.Home_team} - {game.Away_team}, Score: {game.Home_score} - {game.Away_score}, Country: {game.Country}");
             }
 
         }
@@ -92,14 +92,20 @@ namespace Practice_Linq___Task
         {
             //Query 3: Вивести всі домашні матчі збірної Франції за 2021 рік, де вона зіграла у нічию.
 
-            var selectedGames = games; // допиши запит
+            var selectedGames = 
+                games.Where(g => g.Date.Year == 2021 
+                && g.Home_team == "France" 
+                && g.Home_score == g.Away_score);
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 3 ========================");
 
             //foreach
-
+            foreach (var game in selectedGames)
+            {
+                Console.WriteLine($"{game.Date:dd.MM.yyyy} {game.Home_team} - {game.Away_team}, Score: {game.Home_score} - {game.Away_score}, Country: {game.Country}");
+            }
         }
 
         // Запит 4
