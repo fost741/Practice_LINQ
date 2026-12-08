@@ -51,7 +51,8 @@ namespace Practice_Linq___Task
             //Query 1: Вивести всі матчі, які відбулися в Україні у 2012 році.
 
             var selectedGames = 
-                games.Where(g => g.Date.Year == 2012 && g.Country == "Ukraine");
+                games.Where(g => g.Date.Year == 2012 
+                && g.Country == "Ukraine");
 
             // Результат
             Console.WriteLine("\n======================== QUERY 1 ========================");
@@ -59,7 +60,7 @@ namespace Practice_Linq___Task
             //foreach
             foreach (var game in selectedGames)
             {
-                Console.WriteLine($"{game.Date:yyyy-MM-dd} | {game.Home_team} {game.Home_score} - {game.Away_score} {game.Away_team} ({game.Tournament}, {game.City})");
+                Console.WriteLine($"{game.Date:dd.MM.yyyy} {game.Home_team} - {game.Away_team}, Score: {game.Home_score} - {game.Away_score}, Country: {game.City}");
             }
 
         }
@@ -69,13 +70,20 @@ namespace Practice_Linq___Task
         {
             //Query 2: Вивести Friendly матчі збірної Італії, які вона провела з 2020 року.  
 
-            var selectedGames = games; // допиши запит
+            var selectedGames =
+                games.Where(g => g.Tournament == "Friendly" 
+                && (g.Home_team == "Italy" || g.Away_team == "Italy") 
+                && g.Date.Year >= 2020);
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 2 ========================");
 
             //foreach
+            foreach(var game in selectedGames)
+            {
+                Console.WriteLine($"{game.Date:dd.MM.yyyy} {game.Home_team} - {game.Away_team}, Score: {game.Home_score} - {game.Away_score}, Country: {game.City}");
+            }
 
         }
 
